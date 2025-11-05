@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --color-bg-light: #f4f6fb;
+      --color-bg-dark: #22252A;
+      --color-text-light: #222;
+      --color-text-dark: #f4f6fb;
+      --color-sidebar-light: #fff;
+      --color-sidebar-dark: #2c2f33;
+      --transition: 0.2s all;
+    }
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: var(--color-bg-light);
+      color: var(--color-text-light);
+      transition: var(--transition);
+    }
+    .dashboard {
+      display: grid;
+      grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+      grid-template-columns: 220px 1fr;
+      grid-template-rows: 60px 1fr 40px;
+      min-height: 100vh;
+    }
+    header {
+      grid-area: header;
+      background: #4677f5;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      font-size: 1.5rem;
+    }
+    .theme-switch {
+      display: flex;
+      align-items: center;
+    }
+    .theme-switch label {
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    aside {
+      grid-area: sidebar;
+      background: var(--color-sidebar-light);
+      box-shadow: 1px 0 6px #eee;
+      display: flex;
+      flex-direction: column;
+      padding: 1.2rem 0.5rem;
+      transition: var(--transition);
+    }
+    aside nav a {
+      display: block;
+      padding: 0.6rem 1rem;
+      color: #4677f5;
+      text-decoration: none;
+      border-radius: 5px;
+      margin-bottom: 5px;
+      transition: 0.15s background;
+      font-weight: 500;
+    }
+    aside nav a:hover {
+      background: #e9f0ff;
+    }
+    main {
+      grid-area: main;
+      padding: 2rem;
+      background: transparent;
+    }
+    .card {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #eee;
+      padding: 2rem;
+      margin: 2rem 0;
+      color: inherit;
+    }
+    footer {
+      grid-area: footer;
+      background: #fafafa;
+      border-top: 1px solid #eee;
+      text-align: center;
+      padding: 10px;
+      font-size: 0.95rem;
+      color: #888;
+    }
+    /* Dark Mode styles */
+    body.dark {
+      background: var(--color-bg-dark);
+      color: var(--color-text-dark);
+    }
+    body.dark aside {
+      background: var(--color-sidebar-dark);
+    }
+    body.dark .card {
+      background: #292b33;
+      color: var(--color-text-dark);
+      box-shadow: 0 2px 12px rgba(20,20,20,0.1);
+    }
+    body.dark header {
+      background: #313449;
+      color: #fff;
+    }
+    body.dark aside nav a {
+      color: #9acdff;
+    }
+    body.dark aside nav a:hover {
+      background: #33405a;
+    }
+    body.dark footer {
+      background: #23262a;
+      color: #d4d6db;
+      border-top: 1px solid #313449;
+    }
+    @media (max-width: 750px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+          "header"
+          "main"
+          "sidebar"
+          "footer";
+      }
+      aside {
+        flex-direction: row;
+        justify-content: space-around;
+        padding: 0.6rem;
+      }
+      aside nav {
+        display: flex;
+      }
+      aside nav a {
+        margin-bottom: 0;
+        margin-right: 5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <header>
+      <span>Admin Dashboard</span>
+      <div class="theme-switch">
+        <input type="checkbox" id="
